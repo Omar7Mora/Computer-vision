@@ -5,20 +5,20 @@ import numpy as np
 import pytest
 from skimage import data
 
+from tier1.p01_document_scanner.main import scan
+from tier1.p02_panorama_stitcher.main import stitch
+from tier1.p03_egyptian_coin_counter.main import count_coins, tabletop
+from tier1.p04_bubble_sheet_grader.main import KEY, grade, template
+from tier2.p05_produce_sizing.main import measure
+from tier2.p06_hdr_fusion.main import fuse, tone_map
+from tier2.p07_ar_exhibit_guide.main import DICTIONARY, annotate
+from tier3.p08_potato_leaf_disease.main import descriptor
+from tier3.p09_arabic_ocr.main import glyph
+from tier4.p11_stereo_depth.main import depth_m, disparity
+from tier4.p12_video_stabilization.main import clip, stabilize, write_video
+from tier4.p13_industrial_defects.main import metrics, segment
 from visionlab.calibration import calibrate
 from visionlab.geometry import photograph, rectangle
-from visionlab.tier1.p01_scanner import scan
-from visionlab.tier1.p02_panorama import stitch
-from visionlab.tier1.p03_coins import count_coins, tabletop
-from visionlab.tier1.p04_grader import KEY, grade, template
-from visionlab.tier2.p05_produce import measure
-from visionlab.tier2.p06_hdr import fuse, tone_map
-from visionlab.tier2.p07_exhibits import DICTIONARY, annotate
-from visionlab.tier3.p08_leaves import descriptor
-from visionlab.tier3.p09_arabic import glyph
-from visionlab.tier4.p11_stereo import depth_m, disparity
-from visionlab.tier4.p12_stabilization import clip, stabilize, write_video
-from visionlab.tier4.p13_defects import metrics, segment
 from visionlab.transfer import train_head
 
 

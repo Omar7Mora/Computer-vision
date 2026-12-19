@@ -7,8 +7,8 @@ import matplotlib.pyplot as plt
 from matplotlib.backends.backend_pdf import PdfPages
 from matplotlib.patches import Circle, Rectangle
 
-from visionlab.tier1.p04_grader import template
-from visionlab.tier2.p07_exhibits import DICTIONARY, TAGS
+from tier1.p04_bubble_sheet_grader.main import template
+from tier2.p07_ar_exhibit_guide.main import DICTIONARY, TAGS
 
 
 def page(landscape=False):

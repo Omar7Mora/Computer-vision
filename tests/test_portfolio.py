@@ -5,21 +5,21 @@ from pathlib import Path
 import nbformat
 import pytest
 
-from tools.notebooks import LAB, ROOT, build
+from tools.notebooks import ROOT, build, notebook_path
 
-PROJECTS = sorted(LAB.glob("tier*/p*.py"))
+PROJECTS = sorted(ROOT.glob("tier*/p*/main.py"))
 
 
 def test_catalog_distribution():
     assert [
-        sum(p.parent.name == f"tier{i}" for p in PROJECTS) for i in range(1, 5)
+        sum(p.parent.parent.name == f"tier{i}" for p in PROJECTS) for i in range(1, 5)
     ] == [4, 3, 3, 3]
-    assert len(list((ROOT / "notebooks").glob("*.ipynb"))) == 13
+    assert len(list(ROOT.glob("tier*/p*/*.ipynb"))) == 13
 
 
-@pytest.mark.parametrize("source", PROJECTS, ids=lambda p: p.stem)
+@pytest.mark.parametrize("source", PROJECTS, ids=lambda p: p.parent.name)
 def test_standalone_notebooks_match_source(source: Path):
-    path = ROOT / "notebooks" / (source.stem[1:] + ".ipynb")
+    path = notebook_path(source)
     book = nbformat.read(path, as_version=4)
     nbformat.validate(book)
     expected = build(source)
@@ -36,7 +36,7 @@ def test_colab_links_point_to_matching_notebooks():
         "https://colab.research.google.com/github/Omar7Mora/Computer-vision/blob/main/"
     )
     rows = (ROOT / "README.md").read_text().splitlines()
-    for path in (ROOT / "notebooks").glob("*.ipynb"):
+    for path in ROOT.glob("tier*/p*/*.ipynb"):
         relative = path.relative_to(ROOT).as_posix()
         link = f"]({root}{relative})"
         (row,) = [line for line in rows if f"]({relative}) |" in line]

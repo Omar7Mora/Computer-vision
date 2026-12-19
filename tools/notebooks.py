@@ -98,17 +98,22 @@ def without_local_imports(source):
     return re.sub(r"^from visionlab\..*\n", "", source, flags=re.MULTILINE).strip()
 
 
-def colab_badge(filename):
+def notebook_path(source):
+    return source.parent / (source.parent.name[1:] + ".ipynb")
+
+
+def colab_badge(path):
+    filename = path.relative_to(ROOT).as_posix()
     base = "https://colab.research.google.com"
-    notebook = f"{base}/github/Omar7Mora/Computer-vision/blob/main/notebooks/{filename}"
+    notebook = f"{base}/github/Omar7Mora/Computer-vision/blob/main/{filename}"
     return f"[![Open in Colab]({base}/assets/colab-badge.svg)]({notebook})"
 
 
 def build(path):
-    number = int(path.stem[1:3])
+    number = int(path.parent.name[1:3])
     source = path.read_text()
     title, body = ast.get_docstring(ast.parse(source)).split("\n", 1)
-    tier = path.parent.name[-1]
+    tier = path.parent.parent.name[-1]
     heading, kind = title.split(" | ")
     citation, url = SOURCES[number - 1]
     cells = []
@@ -119,7 +124,7 @@ def build(path):
     def code(text):
         cells.append(nb.v4.new_code_cell(text.strip()))
 
-    badge = colab_badge(path.stem[1:] + ".ipynb")
+    badge = colab_badge(notebook_path(path))
     md(
         f"{badge}\n\n"
         f"**CSE381  /  TIER {tier}  /  PROJECT {number:02d}**  ·  {kind}\n# {heading}\n\n{body.strip()}"
@@ -182,8 +187,7 @@ def write(path, run):
         if not any("image/png" in o.get("data", {}) for o in outputs):
             raise RuntimeError(f"No inline plots for {path}")
     nb.validate(book)
-    dest = ROOT / "notebooks" / (path.stem[1:] + ".ipynb")
-    dest.parent.mkdir(exist_ok=True)
+    dest = notebook_path(path)
     nb.write(book, dest)
     print(dest.name, flush=True)
 
@@ -197,6 +201,6 @@ if __name__ == "__main__":
         "projects", nargs="*", type=int, help="Project numbers, default all"
     )
     args = parser.parse_args()
-    for p in sorted(LAB.glob("tier*/p*.py")):
-        if not args.projects or int(p.stem[1:3]) in args.projects:
+    for p in sorted(ROOT.glob("tier*/p*/main.py")):
+        if not args.projects or int(p.parent.name[1:3]) in args.projects:
             write(p, args.run)
