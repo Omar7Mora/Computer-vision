@@ -6,9 +6,11 @@ Thirteen experiments for CSE381 / CSE5635. The first ten follow selected briefs 
 
 ## Run in Google Colab
 
-1. Open [Google Colab](https://colab.research.google.com/). Choose **File → Upload notebook** and select one `.ipynb` from [notebooks](notebooks/). You need only that file.
+1. Click **Open in Colab** in the [project index](#project-index) or at the top of any notebook. For private repository access, sign in to GitHub through Colab with an account that can read this repository.
 2. Use a standard Python CPU runtime and choose **Runtime → Run all**. Allow several minutes for Arabic OCR. The data and pretrained weights download on demand. No API key, Drive mount or GPU is required.
 3. Use **Files → Upload** to try a local sample where supported. Set the indicated path, for example `path = "/content/photo.jpg"`, then rerun the relevant cells. Download files under `outputs/` before closing the runtime.
+
+If Colab cannot access GitHub, download the individual `.ipynb` from [notebooks](notebooks/) and choose **File → Upload notebook** in [Colab](https://colab.research.google.com/).
 
 The notebooks were executed with local Jupyter kernels on Python 3.12. The hosted Colab runtime can change its preinstalled packages. For a reproducible local environment use the versions in [requirements.txt](requirements.txt).
 
@@ -16,21 +18,21 @@ The notebooks were executed with local Jupyter kernels on Python 3.12. The hoste
 
 The numbers in the first column belong to this portfolio. The catalog column refers to the original brief. Measurements below are from the included runs.
 
-| Tier · project | Catalog | Notebook | Python | Evaluation |
-|---|---:|---|---|---|
-| 1 · 01 | 1 | [Document scanner](notebooks/01_scanner.ipynb) | [Source](visionlab/tier1/p01_scanner.py) | All four corners recovered on one simulated photo |
-| 1 · 02 | 3 | [Landmark panorama](notebooks/02_panorama.ipynb) | [Source](visionlab/tier1/p02_panorama.py) | 3 waterfront photos, median inlier errors 0.18 and 0.17 px |
-| 1 · 03 | 4 | [Egyptian coin counter](notebooks/03_coins.ipynb) | [Source](visionlab/tier1/p03_coins.py) | 7 simulated coins, EGP 4.50 recovered |
-| 1 · 04 | 5 | [Bubble sheet grader](notebooks/04_grader.ipynb) | [Source](visionlab/tier1/p04_grader.py) | 120 simulated decisions, 12 correctly sent to review |
-| 2 · 05 | 8 | [Calibrated produce sizing](notebooks/05_produce.ipynb) | [Source](visionlab/tier2/p05_produce.py) | 0.11 mm mean axis error on two planar targets |
-| 2 · 06 | 10 | [Multi-exposure HDR](notebooks/06_hdr.ipynb) | [Source](visionlab/tier2/p06_hdr.py) | Usable RGB coverage rose from 98.6% to 100% across 5 exposures |
-| 2 · 07 | 12 | [AR exhibit guide](notebooks/07_exhibits.ipynb) | [Source](visionlab/tier2/p07_exhibits.py) | Detected all 12 virtual poses, 0.61 mm median translation error |
-| 3 · 08 | 13 | [Potato leaf disease](notebooks/08_leaves.ipynb) | [Source](visionlab/tier3/p08_leaves.py) | 26/30 correct with kNN, 27/30 with transfer learning |
-| 3 · 09 | 14 | [Arabic character OCR](notebooks/09_arabic.ipynb) | [Source](visionlab/tier3/p09_arabic.py) | 90.6% accuracy on 3,360 held-out letters |
-| 3 · 10 | 18 | [Chest radiograph benchmark](notebooks/10_radiographs.ipynb) | [Source](visionlab/tier3/p10_radiographs.py) | ROC AUC 0.914, 17 false negatives and 81 false positives on 624 images |
-| 4 · 11 | — | [Stereo depth estimation](notebooks/11_stereo.ipynb) | [Source](visionlab/tier4/p11_stereo.py) | 1.11 px mean disparity error at 83.0% coverage |
-| 4 · 12 | — | [Video stabilization](notebooks/12_stabilization.ipynb) | [Source](visionlab/tier4/p12_stabilization.py) | RMS jitter fell from 18.53 to 1.14 px/frame² with simulated shake |
-| 4 · 13 | — | [Industrial defect localization](notebooks/13_defects.ipynb) | [Source](visionlab/tier4/p13_defects.py) | Pixel IoU 0.316, 1 missed defective tile and 1 clean tile flagged in 14 |
+| Tier · project | Catalog | Notebook | Run | Python | Evaluation |
+|---|---:|---|---|---|---|
+| 1 · 01 | 1 | [Document scanner](notebooks/01_scanner.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Omar7Mora/Computer-vision/blob/main/notebooks/01_scanner.ipynb) | [Source](visionlab/tier1/p01_scanner.py) | All four corners recovered on one simulated photo |
+| 1 · 02 | 3 | [Landmark panorama](notebooks/02_panorama.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Omar7Mora/Computer-vision/blob/main/notebooks/02_panorama.ipynb) | [Source](visionlab/tier1/p02_panorama.py) | 3 waterfront photos, median inlier errors 0.18 and 0.17 px |
+| 1 · 03 | 4 | [Egyptian coin counter](notebooks/03_coins.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Omar7Mora/Computer-vision/blob/main/notebooks/03_coins.ipynb) | [Source](visionlab/tier1/p03_coins.py) | 7 simulated coins, EGP 4.50 recovered |
+| 1 · 04 | 5 | [Bubble sheet grader](notebooks/04_grader.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Omar7Mora/Computer-vision/blob/main/notebooks/04_grader.ipynb) | [Source](visionlab/tier1/p04_grader.py) | 120 simulated decisions, 12 correctly sent to review |
+| 2 · 05 | 8 | [Calibrated produce sizing](notebooks/05_produce.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Omar7Mora/Computer-vision/blob/main/notebooks/05_produce.ipynb) | [Source](visionlab/tier2/p05_produce.py) | 0.11 mm mean axis error on two planar targets |
+| 2 · 06 | 10 | [Multi-exposure HDR](notebooks/06_hdr.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Omar7Mora/Computer-vision/blob/main/notebooks/06_hdr.ipynb) | [Source](visionlab/tier2/p06_hdr.py) | Usable RGB coverage rose from 98.6% to 100% across 5 exposures |
+| 2 · 07 | 12 | [AR exhibit guide](notebooks/07_exhibits.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Omar7Mora/Computer-vision/blob/main/notebooks/07_exhibits.ipynb) | [Source](visionlab/tier2/p07_exhibits.py) | Detected all 12 virtual poses, 0.61 mm median translation error |
+| 3 · 08 | 13 | [Potato leaf disease](notebooks/08_leaves.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Omar7Mora/Computer-vision/blob/main/notebooks/08_leaves.ipynb) | [Source](visionlab/tier3/p08_leaves.py) | 26/30 correct with kNN, 27/30 with transfer learning |
+| 3 · 09 | 14 | [Arabic character OCR](notebooks/09_arabic.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Omar7Mora/Computer-vision/blob/main/notebooks/09_arabic.ipynb) | [Source](visionlab/tier3/p09_arabic.py) | 90.6% accuracy on 3,360 held-out letters |
+| 3 · 10 | 18 | [Chest radiograph benchmark](notebooks/10_radiographs.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Omar7Mora/Computer-vision/blob/main/notebooks/10_radiographs.ipynb) | [Source](visionlab/tier3/p10_radiographs.py) | ROC AUC 0.914, 17 false negatives and 81 false positives on 624 images |
+| 4 · 11 | — | [Stereo depth estimation](notebooks/11_stereo.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Omar7Mora/Computer-vision/blob/main/notebooks/11_stereo.ipynb) | [Source](visionlab/tier4/p11_stereo.py) | 1.11 px mean disparity error at 83.0% coverage |
+| 4 · 12 | — | [Video stabilization](notebooks/12_stabilization.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Omar7Mora/Computer-vision/blob/main/notebooks/12_stabilization.ipynb) | [Source](visionlab/tier4/p12_stabilization.py) | RMS jitter fell from 18.53 to 1.14 px/frame² with simulated shake |
+| 4 · 13 | — | [Industrial defect localization](notebooks/13_defects.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Omar7Mora/Computer-vision/blob/main/notebooks/13_defects.ipynb) | [Source](visionlab/tier4/p13_defects.py) | Pixel IoU 0.316, 1 missed defective tile and 1 clean tile flagged in 14 |
 
 ### What the numbers mean
 

@@ -98,6 +98,12 @@ def without_local_imports(source):
     return re.sub(r"^from visionlab\..*\n", "", source, flags=re.MULTILINE).strip()
 
 
+def colab_badge(filename):
+    base = "https://colab.research.google.com"
+    notebook = f"{base}/github/Omar7Mora/Computer-vision/blob/main/notebooks/{filename}"
+    return f"[![Open in Colab]({base}/assets/colab-badge.svg)]({notebook})"
+
+
 def build(path):
     number = int(path.stem[1:3])
     source = path.read_text()
@@ -113,7 +119,9 @@ def build(path):
     def code(text):
         cells.append(nb.v4.new_code_cell(text.strip()))
 
+    badge = colab_badge(path.stem[1:] + ".ipynb")
     md(
+        f"{badge}\n\n"
         f"**CSE381  /  TIER {tier}  /  PROJECT {number:02d}**  ·  {kind}\n# {heading}\n\n{body.strip()}"
     )
     instructions = (

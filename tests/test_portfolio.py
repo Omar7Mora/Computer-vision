@@ -29,3 +29,16 @@ def test_standalone_notebooks_match_source(source: Path):
     code = [c for c in book.cells if c.cell_type == "code"]
     assert all("from visionlab" not in c.source for c in code)
     assert all(o.output_type != "error" for c in code for o in c.outputs)
+
+
+def test_colab_links_point_to_matching_notebooks():
+    root = (
+        "https://colab.research.google.com/github/Omar7Mora/Computer-vision/blob/main/"
+    )
+    rows = (ROOT / "README.md").read_text().splitlines()
+    for path in (ROOT / "notebooks").glob("*.ipynb"):
+        relative = path.relative_to(ROOT).as_posix()
+        link = f"]({root}{relative})"
+        (row,) = [line for line in rows if f"]({relative}) |" in line]
+        assert link in row
+        assert link in nbformat.read(path, as_version=4).cells[0].source
